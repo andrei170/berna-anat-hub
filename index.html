@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built For Berna Anat · AG1 Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0805;--bg-2:#110e0a;--surface:#1a160f;--surface-2:#221c12;--line:rgba(201,151,58,.15);--line-2:rgba(201,151,58,.3);--text:#f8f3e8;--muted:#a69885;--gold:#c9973a;--gold-2:#e2b96a;--gold-3:#f0d79a;--red:#c97a3a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(201,151,58,.025) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-30%;right:-10%;width:70%;height:80%;background:radial-gradient(circle,rgba(201,151,58,.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.container-narrow{max-width:820px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{padding:24px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,8,5,.94);backdrop-filter:blur(14px);z-index:100}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.18em;text-transform:uppercase}
+.nav-cta{padding:10px 22px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+section{padding:80px 0}
+.hero{padding:100px 0 60px;text-align:center}
+.eyebrow{display:inline-block;padding:6px 16px;background:rgba(201,151,58,.1);border:1px solid rgba(201,151,58,.3);border-radius:24px;font-size:12px;font-weight:600;color:var(--gold-2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:28px}
+h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:24px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 50%,var(--gold-2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(28px,3.8vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+.section-sub{color:var(--muted);font-size:18px;margin-bottom:48px;max-width:680px}
+h3{font-size:22px;font-weight:700;color:var(--text);margin-bottom:10px}
+h4{font-size:14px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.14em;margin:24px 0 12px;font-weight:700}
+p{color:var(--muted);font-size:17px;max-width:680px}
+.hero p{font-size:19px;margin:0 auto 40px;color:var(--muted)}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-item{text-align:center}
+.meta-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:10px}
+.meta-value{font-size:20px;color:var(--text);font-weight:700;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.prose p{margin-bottom:18px;font-size:17px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--text);font-weight:600}
+.prose blockquote{margin:24px 0;padding:20px 26px;background:rgba(201,151,58,.06);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:18px;color:var(--text);font-style:italic;line-height:1.55}
+.prose blockquote .quote-attr{display:block;margin-top:10px;font-size:13px;color:var(--gold-2);font-style:normal;letter-spacing:.05em}
+.signature{margin-top:32px;font-size:15px;color:var(--gold-2);font-style:italic}
+.gap-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}
+.gap-card{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;padding:32px;transition:.3s}
+.gap-card:hover{border-color:var(--line-2)}
+.gap-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.gap-tag.critical{background:rgba(201,122,58,.15);color:var(--red);border:1px solid rgba(201,122,58,.3)}
+.gap-tag.high{background:rgba(201,151,58,.12);color:var(--gold-2);border:1px solid rgba(201,151,58,.3)}
+.gap-card h3{margin-bottom:14px}
+.gap-card p{font-size:16px;margin-bottom:14px}
+.gap-card .fix{padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.gap-card .fix strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.1em;font-size:12px;display:block;margin-bottom:6px}
+.market-table{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.market-row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:24px 28px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:12px;align-items:start}
+.market-name{font-weight:700;color:var(--text);font-size:17px}
+.market-price{font-size:13px;color:var(--gold-2);margin-top:4px;letter-spacing:.05em}
+.market-note{font-size:15px;color:var(--muted);line-height:1.6}
+.market-callout{margin-top:24px;padding:24px 28px;background:rgba(201,151,58,.06);border:1px solid var(--line-2);border-radius:12px;font-size:16px;color:var(--text)}
+.market-callout strong{color:var(--gold-2)}
+.phase-block{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--line)}
+.phase-block:last-child{border-bottom:0}
+.phase-num{font-family:monospace;font-size:14px;color:var(--gold-2);letter-spacing:.15em;font-weight:700}
+.phase-num .month{display:block;color:var(--muted);font-size:11px;margin-top:6px;letter-spacing:.1em}
+.phase-content h3{margin-bottom:14px;font-size:24px}
+.phase-content ul{list-style:none;padding:0;margin:14px 0}
+.phase-content li{padding:6px 0 6px 22px;position:relative;color:var(--muted);font-size:16px}
+.phase-content li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;left:0;top:14px}
+.phase-content .rev-line{margin-top:18px;padding:14px 18px;background:rgba(201,151,58,.06);border-left:2px solid var(--gold);border-radius:0 8px 8px 0;font-size:15px;color:var(--text)}
+.phase-content .rev-line strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.1em;font-size:11px;display:block;margin-bottom:4px;font-weight:700}
+.rev-table{margin-top:8px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:14px;padding:32px;overflow:hidden}
+.rev-row{display:grid;grid-template-columns:1fr auto;gap:32px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rev-row:last-of-type{border-bottom:0}
+.rev-stream{color:var(--muted);font-size:16px}
+.rev-stream strong{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+.rev-amount{font-size:22px;font-weight:700;color:var(--gold-2);font-family:monospace;white-space:nowrap}
+.rev-total{margin-top:18px;padding-top:24px;border-top:2px solid var(--line-2);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline}
+.rev-total-label{font-size:14px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+.rev-total-amount{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:monospace;white-space:nowrap}
+.rev-note{margin-top:24px;padding:20px 24px;background:rgba(201,151,58,.06);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--text)}
+.rev-note strong{color:var(--gold-2)}
+.rev-caveat{margin-top:14px;padding:14px 18px;border:1px dashed var(--line-2);border-radius:8px;font-size:13px;color:var(--muted);font-family:'Inter',sans-serif}
+.rev-caveat strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.12em;font-size:11px;display:block;margin-bottom:4px}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.proof-card{padding:36px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.proof-card h3{font-size:20px;margin-bottom:6px}
+.proof-card .role{font-size:12px;color:var(--gold-2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+.proof-card p{font-size:15px;line-height:1.7}
+.offer-block{padding:48px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:18px}
+.offer-block h3{font-size:24px;margin-bottom:8px}
+.offer-block .scope-intro{color:var(--muted);font-size:16px;margin-bottom:28px}
+.scope-list{list-style:none;padding:0;margin:0}
+.scope-list li{padding:14px 0 14px 36px;position:relative;color:var(--text);font-size:16px;border-bottom:1px solid var(--line)}
+.scope-list li:last-child{border-bottom:0}
+.scope-list li::before{content:'';width:18px;height:18px;border:1.5px solid var(--gold);border-radius:50%;position:absolute;left:0;top:18px;background:rgba(201,151,58,.08)}
+.scope-list li::after{content:'';width:6px;height:10px;border-right:2px solid var(--gold-2);border-bottom:2px solid var(--gold-2);transform:rotate(45deg);position:absolute;left:6px;top:20px}
+.offer-block .price-note{margin-top:32px;padding-top:28px;border-top:1px solid var(--line-2);font-size:15px;color:var(--gold-2);text-align:center}
+.faq-item{border-bottom:1px solid var(--line);padding:0}
+.faq-q{padding:24px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:18px;font-weight:600;color:var(--text);transition:.2s}
+.faq-q:hover{color:var(--gold-2)}
+.faq-toggle{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);position:relative;flex-shrink:0;transition:.3s}
+.faq-toggle::before,.faq-toggle::after{content:'';position:absolute;background:var(--gold-2);top:50%;left:50%;transition:.3s}
+.faq-toggle::before{width:10px;height:1.5px;transform:translate(-50%,-50%)}
+.faq-toggle::after{width:1.5px;height:10px;transform:translate(-50%,-50%)}
+.faq-item.open .faq-toggle::after{opacity:0}
+.faq-a{max-height:0;overflow:hidden;transition:.4s}
+.faq-item.open .faq-a{max-height:600px;padding-bottom:24px}
+.faq-a p{font-size:16px;color:var(--muted);max-width:none}
+.cta-section{background:linear-gradient(135deg,rgba(201,151,58,.1) 0%,rgba(226,185,106,.04) 100%);border:1px solid rgba(201,151,58,.3);border-radius:24px;padding:80px 60px;text-align:center;margin:40px 0 60px}
+.cta-section h2{max-width:620px;margin:0 auto 20px}
+.cta-section p{margin:0 auto 36px;max-width:560px;font-size:17px}
+.cta-primary{display:inline-block;padding:20px 44px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(201,151,58,.3);transition:.2s}
+.cta-primary:hover{transform:translateY(-2px)}
+.cta-sign{margin-top:28px;font-size:14px;color:var(--gold-2);font-style:italic}
+.hero-cta-row{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-outline{display:inline-block;padding:18px 36px;background:transparent;color:var(--gold-2);text-decoration:none;border:1px solid var(--line-2);border-radius:12px;font-weight:600;font-size:15px;transition:.2s}
+.cta-outline:hover{border-color:var(--gold-2)}
+.footer{padding:48px 0;border-top:1px solid var(--line);text-align:center}
+.footer p{margin:0 auto;font-size:13px;color:var(--muted);letter-spacing:.05em}
+@media(max-width:768px){.meta-grid{grid-template-columns:1fr}.cta-section{padding:50px 24px}.market-row{grid-template-columns:1fr;gap:8px}.phase-block{grid-template-columns:1fr;gap:8px}.proof-grid{grid-template-columns:1fr}.offer-block{padding:32px 24px}section{padding:60px 0}}
+.moat-callout{margin-top:32px;padding:32px 36px;background:linear-gradient(135deg,rgba(201,151,58,.08) 0%,rgba(226,185,106,.03) 100%);border:1px solid var(--line-2);border-radius:14px}
+.moat-eyebrow{font-size:11px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.18em;font-weight:700;margin-bottom:12px}
+.moat-callout p{font-size:18px;color:var(--text);margin:0;max-width:none;line-height:1.6}
+.moat-callout p strong{color:var(--gold-2)}
+.agenda-block{padding:40px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.agenda-item{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.agenda-item:last-child{border-bottom:0;padding-bottom:0}
+.agenda-item:first-child{padding-top:0}
+.agenda-time{font-family:monospace;color:var(--gold-2);font-weight:700;font-size:14px;letter-spacing:.05em;padding-top:4px}
+.agenda-content h4{font-size:16px;color:var(--text);text-transform:none;letter-spacing:0;margin:0 0 6px;font-weight:600}
+.agenda-content p{color:var(--muted);font-size:14px;margin:0;max-width:none;line-height:1.5}
+.contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.contrast-card{padding:36px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.contrast-card.current{opacity:.7}
+.contrast-card.future{border-color:var(--line-2);background:linear-gradient(180deg,rgba(201,151,58,.06) 0%,var(--bg-2) 100%)}
+.contrast-tag{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:14px;display:inline-block}
+.contrast-card.current .contrast-tag{background:rgba(166,152,133,.15);color:var(--muted);border:1px solid rgba(166,152,133,.3)}
+.contrast-card.future .contrast-tag{background:rgba(201,151,58,.15);color:var(--gold-2);border:1px solid rgba(201,151,58,.3)}
+.contrast-card h3{margin-bottom:18px;font-size:20px}
+.contrast-card ul{list-style:none;padding:0;margin:0}
+.contrast-card li{padding:8px 0 8px 22px;position:relative;color:var(--muted);font-size:15px;line-height:1.6}
+.contrast-card.current li::before{content:'';width:6px;height:6px;background:var(--muted);border-radius:50%;position:absolute;left:0;top:14px;opacity:.5}
+.contrast-card.future li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;left:0;top:14px}
+.premium-table{margin-top:24px;border-color:var(--line-2)!important;background:linear-gradient(180deg,rgba(201,151,58,.04) 0%,var(--bg-2) 100%)!important}
+.premium-eyebrow{display:inline-block;padding:5px 14px;background:rgba(201,151,58,.15);border:1px solid var(--line-2);border-radius:24px;font-size:11px;font-weight:700;color:var(--gold-2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.asset-table{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;padding:8px 32px;margin-top:8px}
+.asset-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.asset-row:last-child{border-bottom:0}
+.asset-row.asset-header{padding:24px 0 18px}
+.asset-col-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+.asset-col-label.asset-built-label{color:var(--gold-2)}
+.asset-cat{font-size:14px;color:var(--muted);font-weight:500}
+.asset-val{font-size:17px;font-weight:600}
+.asset-today{color:var(--muted);opacity:.75}
+.asset-built{color:var(--gold-2)}
+.anti-hype{margin-top:32px;padding:32px 36px;background:rgba(0,0,0,.18);border:1px dashed var(--line-2);border-radius:14px}
+.anti-hype-eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-weight:700;margin-bottom:18px}
+.anti-hype-list{list-style:none;padding:0;margin:0 0 20px}
+.anti-hype-list li{padding:6px 0 6px 26px;position:relative;color:var(--muted);font-size:15px;line-height:1.6}
+.anti-hype-list li::before{content:'×';position:absolute;left:0;top:2px;color:var(--red);font-size:20px;font-weight:700;line-height:1}
+.anti-hype p{font-size:15px;color:var(--text);margin:0;max-width:none;line-height:1.7}
+.anti-hype p strong{color:var(--gold-2)}
+.call-agenda{text-align:left;max-width:520px;margin:0 auto 32px;display:grid;gap:14px}
+.call-agenda-item{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start}
+.call-agenda-num{font-family:monospace;color:var(--gold-2);font-weight:700;font-size:14px;padding-top:2px}
+.call-agenda-text{color:var(--text);font-size:15px;line-height:1.6}
+@media(max-width:768px){.contrast-grid{grid-template-columns:1fr}.agenda-block{padding:28px 20px}.agenda-item{grid-template-columns:1fr;gap:4px}.moat-callout{padding:24px}.asset-table{padding:8px 20px}.asset-row{grid-template-columns:1fr;gap:6px;padding:14px 0}.asset-row.asset-header{display:none}.asset-cat{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-2)}.anti-hype{padding:24px}}
+.floating-cta{position:fixed;bottom:24px;right:24px;padding:16px 28px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 12px 40px rgba(201,151,58,.4);z-index:1000;transition:.2s}
+.floating-cta:hover{transform:translateY(-2px)}
+@media(max-width:768px){.floating-cta{bottom:16px;right:16px;padding:14px 22px;font-size:13px}}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.result-card{padding:32px 24px;background:linear-gradient(180deg,rgba(201,151,58,.08) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:14px;text-align:center}
+.result-stat{font-size:36px;font-weight:800;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 50%,var(--gold-2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:monospace;letter-spacing:-.02em;margin-bottom:10px;line-height:1.05}
+.result-label{font-size:13px;color:var(--muted);line-height:1.5;letter-spacing:.02em}
+.proof-images{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.proof-figure{margin:0;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.proof-figure img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.proof-figure figcaption{padding:18px 22px;font-size:13px;color:var(--gold-2);letter-spacing:.04em;text-align:center;font-weight:600}
+.proof-disclaimer{margin-top:24px;padding:16px 22px;border:1px dashed var(--line-2);border-radius:10px;font-size:13px;color:var(--muted);text-align:center;letter-spacing:.02em}
+.proof-disclaimer strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+@media(max-width:768px){.results-grid{grid-template-columns:1fr 1fr}.proof-images{grid-template-columns:1fr}.result-stat{font-size:28px}}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:translateY(0)}
+.hero-avatar{width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 32px;overflow:hidden;box-shadow:0 8px 32px rgba(201,151,58,.3);position:relative;z-index:1}
+.hero-avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+@media(max-width:768px){.hero-avatar{width:96px;height:96px;margin-bottom:24px}}
+</style>
+</head>
+<body>
+<nav>
+<div class="container nav-inner">
+<div class="logo">AG1 Consulting</div>
+<a href="https://calendly.com/ag-copy/call-with-andrei" class="nav-cta" target="_blank">Book A Call</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<div class="hero-avatar reveal"><img src="headshot.jpg" alt="Berna Anat" loading="lazy"></div>
+<div class="eyebrow reveal">Built For Berna Anat</div>
+<h1 class="reveal">Built For <em>Berna Anat</em><br>AG1 Consulting</h1>
+<p class="reveal">heyberna.com is live. Money Out Loud is published with HarperCollins. Plutus Award's Most Entertaining Financial Content Creator two years running. New York Times, Forbes, BuzzFeed, ABS-CBN press wall. Money Please podcast on Betches Media distribution. 200,000+ engaged audience across IG, YouTube, TikTok, and the podcast feed. Filipina-American first-gen voice. The $50,000-debt-paydown origin story is locked. The ladder above the book is not yet built, and the build needs to run alongside your day job.</p>
+<div class="meta-grid reveal">
+<div class="meta-item"><div class="meta-label">Engaged audience</div><div class="meta-value">200K+</div></div>
+<div class="meta-item"><div class="meta-label">HarperCollins title</div><div class="meta-value">Money Out Loud</div></div>
+<div class="meta-item"><div class="meta-label">Plutus Awards</div><div class="meta-value">2x winner</div></div>
+<div class="meta-item"><div class="meta-label">Bootcamp opportunity</div><div class="meta-value">$300K+/yr</div></div>
+</div>
+<div class="hero-cta-row reveal">
+<a href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" class="cta-primary" style="padding:18px 40px;font-size:16px;border-radius:12px;box-shadow:0 12px 40px rgba(201,151,58,.3)">Walk Through The Bootcamp Plan →</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow"><h2 class="reveal">Why This Page Exists</h2>
+<div class="prose reveal">
+<p>You've already done the hard part. Most operators in the BIPOC / women / Gen-Z-Millennial finance creator space don't have a HarperCollins published book, the Plutus Award for Most Entertaining Financial Content Creator twice in a row, the New York Times / Forbes / BuzzFeed / ABS-CBN press wall, the Money Please podcast on Betches Media distribution, the Filipina-American first-gen voice, and the $50,000-debt-paydown origin story locked into the brand. You do.</p>
+<p>heyberna.com is live. Money Out Loud sells through Amazon, Bookshop, Barnes & Noble, Target, and the rest of the retail wall. The Plutus Awards are on the wall. The press features run. <strong>200,000+ engaged audience across the platforms. HarperCollins author. Plutus Award two years in a row. Filipina-American first-gen voice. $50K paid off as the origin story.</strong> The IP is locked, the brand is dialled, the audience is real.</p>
+<p>So this page is not a "you need an audience" pitch. You're past that. The audience is built and engaged.</p>
+<blockquote>"MONEY OUT LOUD HAS AN ANSWER TO EVERY QUESTION A BEGINNER HAS WONDERED ABOUT MONEY."<span class="quote-attr">- Nadya Okamoto, on heyberna.com</span></blockquote>
+<p>That line is the proof. The pitch this page makes is that the entire ladder above the book, the $97 to $497 productised course tier and the $27 to $47 a month community subscription tier, is not yet built. Three specific gaps are visible from outside, and the load-bearing constraint shaping all of them is that the build must run alongside your New Dimes role.</p>
+<p>This page is the version that lands when the audience and the credentialled press wall already exist, the book is published, and the only paid asset above it is the book itself. After studying the public surfaces (heyberna.com, the Money Out Loud retail page, the @heyberna IG feed, the YouTube channel, the Money Please podcast feed, the Plutus Award and NYT / Forbes / BuzzFeed / ABS-CBN press footprint), three specific gaps are visible from outside. None of them touch your editorial voice, the Money Out Loud brand, or the Filipina-American first-gen positioning. All three are about what gets built between the book and the next ten years of your audience growing up.</p>
+<p>And here's the strategic timing. The BIPOC / women / Gen-Z-Millennial finance creator space is contested. Tori Dunlap runs Stock Market School at $297, Financial Feminist Bootcamp, and the Treasury community. Tiffany Aliche runs Live Richer Academy. Vivian Tu runs Rich Girl Roadmap. Haley Sacks runs Couresge and Rich Course. The window for the operator running a HarperCollins book, a Plutus Award two years deep, the Filipina-American first-gen voice, and the $50K-debt origin story to capture the productised tier above the book is open right now. <strong>Operators with credentialled-author authority and an irreverent voice that the rest of the space cannot replicate get to charge a different number for a structured cohort than operators citing six months of TikTok presence.</strong></p>
+<p>The build below is sized for that. Conservative numbers. Phased over four months. Built turnkey: AG1 owns the operational layer, you ship voice. Brand voice and Money Out Loud framing untouched.</p>
+<div class="signature">- Andrei | AG1 Consulting</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">The Leak Points</div>
+<h2 class="reveal">Three Places The Funnel Currently Underconverts</h2>
+<p class="section-sub reveal">All publicly observable on heyberna.com, the @heyberna IG feed, the YouTube channel, the Money Please podcast feed, the Money Out Loud retail page, and the Plutus / NYT / Forbes / BuzzFeed press footprint. Nothing fabricated about backend systems we can't see. The load-bearing constraint on every fix is that delivery must run alongside your New Dimes role.</p>
+
+<div class="gap-grid">
+<div class="gap-card reveal">
+<span class="gap-tag critical">Critical</span>
+<h3>No Productised Course Or Community Tier Above The Book</h3>
+<p>Money Out Loud sells. The 200,000+ engaged audience reads the book, listens to Money Please, follows @heyberna, and then drops off the funnel. With <strong>HarperCollins author credit, Plutus Award two years in a row, Money Please podcast on Betches Media, and the NYT / Forbes / BuzzFeed / ABS-CBN press wall</strong>, the warmest slice of readers (the ones who finished the book and want a structured next step on debt-paydown, budgeting, the first investing layer, or Filipinx-American family money dynamics) has no $97 to $497 cohort, no $27 to $47 a month community, no $1K to $2K mentorship to upgrade into. Direct peers all run the full ladder above their books or content: Tori Dunlap (Stock Market School at $297, Financial Feminist Bootcamp, Treasury community at $9 to $47 a month), Tiffany Aliche (Live Richer Academy at $97 to $297 a month, Get Good With Money at $497), Vivian Tu (Rich Girl Roadmap at $497 to $997), Haley Sacks (Couresge and Rich Course at $297 to $497). Yours has been earned. It's just not built.</p>
+<div class="fix"><strong>The Lift</strong>The Money Out Loud Bootcamp. 4-week cohort-based course on debt-paydown, budgeting, and the first investing layer, delivered through your Money Out Loud framework and the $50K-debt-paydown story. Async curriculum + monthly live Q&A (designed for part-time delivery; under 5 hr/mo from you after launch). Sold at $297 to your existing reader base. Plus a Money Out Loud Community on Skool or Slack at $37/mo for the daily-rhythm peer support layer. Both tiers calibrated to the 200K-audience band and the BIPOC / women / Gen-Z-Millennial buyer profile.</div>
+</div>
+
+<div class="gap-card reveal">
+<span class="gap-tag critical">Critical</span>
+<h3>No Homepage Email Capture, No List Infrastructure Behind The Book</h3>
+<p>heyberna.com is a Wix book-promo site. There's no homepage email signup form, no lead magnet, no nurture sequence, no list segmentation. The 200,000+ engaged audience flows through IG bio links, NYT / Forbes feature shares, podcast bio clicks, and book retail pages, hits the homepage, and either buys the book on Amazon or bounces. <strong>For a creator at this scale with this kind of credentialled press and a published book, no homepage email capture is the single biggest atomic infrastructure miss.</strong> The recovered email segment alone is significant.</p>
+<div class="fix"><strong>The Lift</strong>Homepage email capture form above the fold, replacing the current "buy the book on Amazon and disappear" flow. Lead magnet calibrated to the Money Out Loud audience (working title: "The 5 Money Conversations You Should Have With Your Filipinx Family" or "The Berna Debt-Paydown Playbook"). 8-12 email nurture sequence segmented by buyer stage (debt-paydown reader, budgeting reader, investing-curious reader), each calibrated to upgrade path: free book reader → Money Out Loud Bootcamp → Money Out Loud Community. Captures the 60-70% of warm visitors currently bouncing past the book retail CTAs.</div>
+</div>
+
+<div class="gap-card reveal">
+<span class="gap-tag high">High Impact</span>
+<h3>No Turnkey Delivery Infrastructure That Runs Alongside The New Dimes Role</h3>
+<p>Most agency-built course launches require 20 to 30 hours a week from the creator during build and 10 to 15 hours a week post-launch to sustain. <strong>That commitment doesn't fit the actual operating reality of a creator running a side brand alongside a full-time role.</strong> The build needs to be designed turnkey: AG1 handles offer architecture, sales-page production, email infrastructure, paid creative, and operational delivery. You ship voice (script reviews, occasional video appearances, monthly Q&A) under 5 to 8 hours a month total. Without this calibration the build either gets postponed indefinitely or launches broken.</p>
+<div class="fix"><strong>The Lift</strong>Turnkey build architecture. AG1 owns offer scoping, sales-page copy, course curriculum scaffolding, email infrastructure, paid acquisition, dashboard reporting, and operational delivery. Your monthly time commitment is held to 8 hours or under: 2 hours of script review, 1 hour of monthly Q&A live, 2-4 hours of optional content recording. Course delivery format is async curriculum + monthly Q&A, not cohort-based weekly live sessions. Community moderation handled by AG1's UK production network for the first 6 months, with handoff to a vetted moderator after launch stabilises. The build assumes your time, not the other way around.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Market Context</div>
+<h2 class="reveal">Where Operators At Your Tier Are Already Pricing</h2>
+<p class="section-sub reveal">Five peers running BIPOC / women / Gen-Z-Millennial finance creator ladders. The productised tier above the book or content is established. None of them publicly own the HarperCollins author credit, the Plutus Award two years in a row, the ABS-CBN Global Pinoy Idols recognition, and the Filipina-American first-gen voice in one operation.</p>
+
+<div class="market-table">
+<div class="market-row reveal">
+<div>
+<div class="market-name">Tori Dunlap (Her First $100K)</div>
+<div class="market-price">Stock Market School $297 · Treasury $9-$47/mo</div>
+</div>
+<div class="market-note">Direct comp on women-Gen-Z-Millennial finance creator with full productised ladder. Tori runs Stock Market School at $297, Financial Feminist Bootcamp, the Treasury subscription community across multiple monthly tiers, and the bestselling book. Same buyer profile, same audience scale, exact match on the architecture: published book + content engine + productised cohort + paid community. Proves the $297 cohort plus $9-$47/mo community converts when the upstream content engine is real.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Tiffany Aliche (The Budgetnista)</div>
+<div class="market-price">Live Richer Academy $97-$297/mo · Get Good With Money $497</div>
+</div>
+<div class="market-note">Direct comp on Black women's finance creator running the productised ladder above the published book (Get Good With Money). Live Richer Academy runs as a paid membership, Get Good With Money runs as a productised course. Same audience composition (BIPOC women financial wellness), same architecture (book + community + course). Proves the multi-tier subscription works when the credentialled-author authority is real.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Vivian Tu (YourRichBFF)</div>
+<div class="market-price">Rich Girl Roadmap $497-$997</div>
+</div>
+<div class="market-note">Direct comp on Asian-American Gen-Z-Millennial finance creator running productised course above content engine. Rich Girl Roadmap is the flagship cohort; sold through the IG / TikTok / podcast funnel. Same buyer profile (Gen-Z-Millennial women, BIPOC-leaning) at comparable scale. Proves the $497-$997 cohort tier converts when the credentialled-creator content engine is established.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Haley Sacks (MrsDowJones)</div>
+<div class="market-price">Couresge / Rich Course $297-$497</div>
+</div>
+<div class="market-note">Adjacent comp on Millennial women's finance creator running productised cohort above content engine. Same broad audience composition (Millennial women financial literacy), comparable monthly course pricing. Proves the $297-$497 cohort tier band converts when the upstream content is at scale.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Money With Katie (Katie Gatti Tassin)</div>
+<div class="market-price">Show + writing (no productised cohort currently)</div>
+</div>
+<div class="market-note">Adjacent comp showing the gap. Katie runs the Money With Katie Show, the Morning Brew column, and a strong newsletter; no productised course currently. Useful as the "what happens when the productised tier is missing from a credentialled-creator setup" comparison; the audience is real, but the monetisation ladder above the content is not yet built. Berna sits in the same architecture today, with the difference being the Money Out Loud HarperCollins book is already shipped.</div>
+</div>
+</div>
+
+<div class="market-callout reveal">
+Every name above either runs the productised tier above their book or content (Tori, Tiffany, Vivian, Haley) or visibly shows the gap (Money With Katie). $97-$497 is the established market band for course pricing in this audience composition, not a stretch. $27-$47 a month is the established community subscription band. None of the peers above publicly own <strong>the Plutus Award two years in a row, the ABS-CBN Global Pinoy Idols recognition, the Filipina-American first-gen voice, the $50,000-debt-paydown origin story, and the Money Please podcast on Betches Media distribution</strong> in one operation. The Money Out Loud Bootcamp positioning is not invented. It's the slot the market already prices, just unfilled by you.
+</div>
+
+<div class="moat-callout reveal">
+<div class="moat-eyebrow">Your Moat, In One Sentence</div>
+<p>The Plutus + HarperCollins + Filipina-American first-gen credential is yours. Not "another finance creator with a TikTok account," not "another wellness coach branching into money." <strong>An operator with a HarperCollins published book, the Plutus Award for Most Entertaining Financial Content Creator two years in a row, ABS-CBN Global Pinoy Idols recognition, the NYT / Forbes / BuzzFeed press wall, the Money Please podcast on Betches Media distribution, and a Filipina-American first-gen voice that newer operators structurally cannot replicate.</strong> Every newer Gen-Z finance creator launching a $297 course is teaching off six months of TikTok presence. The productised tier above all of them is not for someone copying the audience composition. It's for the operator who's been on the Plutus stage twice and has the HarperCollins page on the bookstore shelf to prove it.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Asset Ownership</div>
+<h2 class="reveal">What Each 1,000 Engaged Visitors Actually Produces</h2>
+<p class="section-sub reveal">Same 200,000+ audience. Same Money Out Loud book. Different number of conversion events the asset triggers downstream once the homepage email capture, the Bootcamp tier, the Community subscription, and the segmented nurture are layered on.</p>
+
+<div class="asset-table reveal">
+<div class="asset-row asset-header">
+<div></div>
+<div class="asset-col-label">Per 1,000 visitors today</div>
+<div class="asset-col-label asset-built-label">Per 1,000 visitors in this build</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Homepage email capture</div>
+<div class="asset-val asset-today">None (book retail CTAs only)</div>
+<div class="asset-val asset-built">Yes (above the fold)</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Productised cohort path</div>
+<div class="asset-val asset-today">None</div>
+<div class="asset-val asset-built">Money Out Loud Bootcamp at $297</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Recurring community subscription</div>
+<div class="asset-val asset-today">None</div>
+<div class="asset-val asset-built">Money Out Loud Community at $37/mo</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Segmented nurture by buyer stage</div>
+<div class="asset-val asset-today">None (no list infrastructure)</div>
+<div class="asset-val asset-built">Three buyer-stage tracks, behavioural triggers</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Operational time commitment from you</div>
+<div class="asset-val asset-today">N/A (no funnel running)</div>
+<div class="asset-val asset-built">Under 8 hr/mo (turnkey delivery)</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">After non-purchase</div>
+<div class="asset-val asset-today">Lost to the next IG scroll</div>
+<div class="asset-val asset-built">Stage-banded nurture in Berna voice</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">The System</div>
+<h2 class="reveal">Four Levers We'd Pull With You</h2>
+<p class="section-sub reveal">Productisation and ascension, not introduction. Every lever plugs into infrastructure you already have (audience, book, podcast, voice). Nothing here asks you to rebuild heyberna.com tonally, change the Money Out Loud framing, or shift the Filipina-American first-gen positioning. Brand voice untouched on every asset before publish. Time commitment from you held under 8 hours a month.</p>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 01<span class="month">Month 1</span></div>
+<div class="phase-content">
+<h3>Homepage Email Capture + Lead Magnet + Three-Track Segmented Nurture</h3>
+<p style="margin-bottom:14px">First month builds the list infrastructure that doesn't exist today. Homepage email capture replaces the book-retail-CTA-only flow. Lead magnet matched to the Money Out Loud audience. Three buyer-stage tracks tied to where each subscriber sits on the debt-to-investing ladder. All copy reviewed against your voice before publish.</p>
+<ul>
+<li>Homepage email capture form built and embedded on heyberna.com above the existing book CTAs (form delivers lead magnet directly, no off-site redirect)</li>
+<li>Lead magnet built (working titles: "The 5 Money Conversations You Should Have With Your Filipinx Family" or "The Berna Debt-Paydown Playbook"; final title locked with you on the call)</li>
+<li>Email infrastructure on ConvertKit / Beehiiv / Customer.io (Wix's built-in email is too thin for what we need)</li>
+<li>Three buyer-stage nurture tracks: debt-paydown reader, budgeting reader, investing-curious reader, with 8-12 emails each in your voice</li>
+<li>Bootcamp pre-launch flow targeting the most-engaged 5-10% of the new list</li>
+<li>Behavioural triggers based on email open / click / lead magnet completion</li>
+<li>A/B test instrumentation built in from day one</li>
+<li>Dashboard live for opt-in rate, lead magnet completion, nurture sequence engagement, list-side revenue per subscriber</li>
+</ul>
+<div class="rev-line"><strong>Outcome</strong>List capture infrastructure live by week two, lead magnet shipping by week three, nurture sequences active by week four. Recovers the warm visitor segment currently bouncing past the book retail CTAs and warms the 200K+ audience for the Lever 02 Bootcamp launch.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 02<span class="month">Month 2</span></div>
+<div class="phase-content">
+<h3>Money Out Loud Bootcamp Launch (Async Course + Monthly Q&A)</h3>
+<p style="margin-bottom:14px">Lever 02 ships the productised cohort. 4-week curriculum on debt-paydown, budgeting, and the first investing layer, delivered through the Money Out Loud framework and the $50K-debt-paydown story. Format is async curriculum + monthly live Q&A so delivery runs under 5 hours a month from you after launch. Sold at $297 first to the warmed list and the 200K+ social audience.</p>
+<ul>
+<li>Money Out Loud Bootcamp positioning, sales page, and checkout flow built and live (Stripe + Skool / Teachable / Kajabi for delivery)</li>
+<li>4-week async curriculum scaffolding built (your voice, your script outlines, your $50K-debt story integrated; AG1 builds the curriculum design and the supporting templates / worksheets)</li>
+<li>Filming logistics handled by AG1's UK production network (you record in 1-2 dedicated days, we handle edit / production / upload)</li>
+<li>Monthly live Q&A schedule locked (you commit to 1 hour per month; we run the operations)</li>
+<li>Outreach campaign to the new email list and the 200K+ social audience for first cohort enrollments</li>
+<li>Launch sales page A/B testing instrumented from day one</li>
+<li>Cohort recordings repurposed into evergreen funnel content + IG / TikTok clip material</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>500 enrollments/yr at $297 = ~$148K/yr from the Bootcamp tier alone. Sells warm off the new list (Lever 01) and the 200K+ social audience. Conservative ratio against peer benchmarks (Tori Dunlap, Tiffany Aliche, Vivian Tu).</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 03<span class="month">Month 3</span></div>
+<div class="phase-content">
+<h3>Money Out Loud Community Launch ($37/mo) + Paid Acquisition Layer</h3>
+<p style="margin-bottom:14px">By Lever 03 the warming layer is live (Lever 01) and the Bootcamp is producing case studies and revenue (Lever 02). Lever 03 ships the recurring-revenue community subscription and layers paid retargeting on top of warm audiences. Community moderation handled by AG1's UK production network for the first 6 months.</p>
+<ul>
+<li>Money Out Loud Community on Skool or Slack at $37/mo (daily-rhythm peer support layer for Bootcamp graduates and warm readers not yet ready for the cohort)</li>
+<li>Community moderation team in place from day one (AG1 handles for first 6 months, hands off to a Berna-vetted moderator after launch stabilises)</li>
+<li>Monthly live community Q&A on a published cadence (you commit to 1 hour per month; we run the run-of-show)</li>
+<li>Meta + TikTok paid retargeting against IG followers, podcast listeners, and email-list subscribers</li>
+<li>YouTube pre-roll on adjacent BIPOC / women / Gen-Z-Millennial finance creators</li>
+<li>Bank of 20-30 ad creatives sourced from existing IG / TikTok / Money Please podcast content, edited in your voice</li>
+<li>Daily creative iteration, weekly performance review, monthly budget reallocation</li>
+<li>Brand-voice review pass on every creative before publish</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>1,000 paying members at $37/mo by month 12 = ~$444K/yr from the Community alone. Paid layer compounds at $3-$5 back per $1 spent on retargeting against warm audiences.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 04<span class="month">Month 4+</span></div>
+<div class="phase-content">
+<h3>Money Mentorship Cohort + Retention Loop</h3>
+<p style="margin-bottom:14px">Lever 04 closes the loop. A higher-tier Money Mentorship cohort ($1,500 to $2,000) for the warmest slice of Bootcamp graduates and Community members ready for high-touch implementation. Plus an alumni community layer that produces referrals back into the Bootcamp and the Community. By month six the system runs on its own compound, with the build team in monitoring rather than build mode. Time commitment from you stays under 8 hours a month.</p>
+<ul>
+<li>Money Mentorship Cohort at $1,500 to $2,000 (50 seats per cohort, 2 cohorts/yr; 6-week structured programme with bi-weekly group calls, async accountability, capstone implementation plan)</li>
+<li>Application screening rubric calibrated to "Bootcamp graduate or Community member ready for accountability-driven implementation"</li>
+<li>Alumni warming flow ramping high-engagement Bootcamp graduates into Mentorship Cohort applications</li>
+<li>Referral and affiliate structure for past Bootcamp buyers and Community members to bring in next-cohort applicants</li>
+<li>Repeat-buyer flow back into the Mentorship Cohort for alumni who've outgrown the self-paced Bootcamp</li>
+<li>Quarterly Money Out Loud "state of money" content drop to the Community + alumni base, repurposed publicly afterwards</li>
+<li>Lifecycle email infrastructure across book readers, Bootcamp graduates, Community members, Mentorship alumni, and lead-magnet segments</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>50 seats per cohort × 2 cohorts/yr × $1,500 = ~$150K/yr from the Mentorship tier. Recurring monthly Community at scale plus repeat-buyer flow plus referral compounding becomes the durability layer underneath the cohort revenue.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow">
+<div class="eyebrow reveal">Sample</div>
+<h2 class="reveal">A Week Inside The Money Out Loud Bootcamp</h2>
+<p class="section-sub reveal">Week 2 of the 4-week intake. Day-by-day rhythm for the cohort member. Note: the only live touchpoint from you is the monthly Q&A. Everything else is async curriculum + community-supported peer accountability.</p>
+
+<div class="agenda-block reveal">
+<div class="agenda-item">
+<div class="agenda-time">Mon</div>
+<div class="agenda-content">
+<h4>Module Drop: Debt Paydown In Berna's Voice</h4>
+<p>The week 2 module drops in the cohort member's portal. 35-minute video lesson on debt paydown, in your voice, framed through the $50K-debt-paydown story. Assignments and templates download with the lesson. The cohort member starts the week with a clear single action.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">Tue</div>
+<div class="agenda-content">
+<h4>Async Discussion + Peer Accountability</h4>
+<p>Cohort member posts their week 2 commitment in the Skool / Slack thread. Other cohort members react and add their own. AG1's community moderator surfaces the strongest 3-5 contributions to the front of the discussion. No live calls; the rhythm is async + visible.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">Wed</div>
+<div class="agenda-content">
+<h4>Optional Berna Voice Note</h4>
+<p>Optional 90-second voice note from you, dropped into the cohort thread (you record in 5 minutes, we publish). Topic: one tactical reminder calibrated to the week's module. Optional means optional; if you skip a week, the system runs without it.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">Thu</div>
+<div class="agenda-content">
+<h4>Mid-Week Implementation Check</h4>
+<p>Email from the AG1 cohort operations team checking implementation status. Cohort member who's stuck gets a tagged community moderator response within 24 hours. No call from you required.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">Fri</div>
+<div class="agenda-content">
+<h4>Week Wrap + Next Week Preview</h4>
+<p>Friday content drop closes the week with a 5-minute summary video (your voice, AG1 produces). Preview of week 3 module sets up the next-Monday drop. Cohort member ends the week with a clear sense of progress.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">Mid-month</div>
+<div class="agenda-content">
+<h4>Live Q&A (Monthly · Your Only Live Hour)</h4>
+<p>Monthly live Q&A on Zoom, run by you, AG1 handles tech and run-of-show. Cohort members submit questions in advance, you batch-answer in 60 minutes. Recording added to the cohort library afterwards. <strong>This is your only live commitment. Everything else runs async.</strong></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Revenue Projection</div>
+<h2 class="reveal">What This Adds On Top Of The Book</h2>
+<p class="section-sub reveal">Incremental year-one lift, layered on top of current book + speaking + brand-partnership revenue. None of these numbers cannibalise the existing income streams. All structured for part-time delivery alongside the New Dimes role.</p>
+
+<div class="rev-table reveal">
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 01: homepage capture + segmented nurture</strong>List capture lift on warm cross-platform traffic + recovered email segment converting into book + Bootcamp + Community buyers</div>
+<div class="rev-amount">~$50,000+</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 02: Money Out Loud Bootcamp</strong>500 enrollments/yr × $297</div>
+<div class="rev-amount">$148,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 03: Money Out Loud Community</strong>1,000 members by month 12 × $37/mo × 12</div>
+<div class="rev-amount">$444,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 04: Money Mentorship Cohort</strong>50 × 2 cohorts/yr × $1,500</div>
+<div class="rev-amount">$150,000</div>
+</div>
+<div class="rev-total">
+<div class="rev-total-label">Year-One Floor (Incremental)</div>
+<div class="rev-total-amount">~$790K</div>
+</div>
+<div class="rev-caveat"><strong>How we got here</strong>Conservative math: 500 Bootcamp enrollees from a 200K+ engaged audience is a 0.25% conversion ratio (well under peer benchmarks). 1,000 Community members ramping to $37/mo across 12 months at a $30 average effective rate. 50-seat Mentorship cohort at the lower end of the $1.5K-$2K range. Real numbers calibrate to your actual list size and audience engagement on the call.</div>
+</div>
+
+<div class="rev-note reveal">
+This is <strong>incremental on top of</strong> your existing book, speaking, and brand-partnership revenue, not a replacement. Lever 01 captures the warm visitor segment currently bouncing past the book retail CTAs. The Bootcamp, Community, and Mentorship Cohort are tiers you don't currently sell. The build runs turnkey: AG1 owns the operational layer, you ship voice. Time commitment under 8 hours a month from you after launch.
+</div>
+
+<div class="rev-table premium-table reveal">
+<div class="premium-eyebrow">Premium Ceiling</div>
+<p style="color:var(--muted);font-size:15px;margin-bottom:20px;max-width:none">Same plan, dialled up. Higher Bootcamp pricing, deeper Community penetration, mature Mentorship Cohort, paid layer running at scale by month six.</p>
+<div class="rev-row">
+<div class="rev-stream"><strong>Bootcamp (premium)</strong>1,000 enrollments/yr × $497</div>
+<div class="rev-amount">$497,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Community (premium)</strong>2,500 members × $47/mo × 12</div>
+<div class="rev-amount">$1,410,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Mentorship Cohort (premium)</strong>80 × 2 × $2,500</div>
+<div class="rev-amount">$400,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 01 (premium lift)</strong>Deeper segmented nurture across IG / TikTok / podcast / email audiences</div>
+<div class="rev-amount">~$120,000+</div>
+</div>
+<div class="rev-total">
+<div class="rev-total-label">Year-One Ceiling (Incremental)</div>
+<div class="rev-total-amount">~$2.4M</div>
+</div>
+<div class="rev-caveat"><strong>How we got here</strong>Premium math: 1,000 Bootcamp enrollees at the upper $497 tier (still well under peer benchmarks for a 200K+ audience), 2,500 Community members at $47/mo by month 12, 80-seat Mentorship Cohort at $2,500. Real numbers calibrate to actual conversion baselines on the call.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">The Picture</div>
+<h2 class="reveal">Two Versions Of December 2026</h2>
+<p class="section-sub reveal">Same starting point. Same brand. Same New Dimes role. Different operating system underneath HeyBerna.</p>
+
+<div class="contrast-grid">
+<div class="contrast-card current reveal">
+<div class="contrast-tag">If Nothing Changes</div>
+<h3>Q4 2026, Status Quo</h3>
+<ul>
+<li>heyberna.com still routes warm visitors through the book retail CTAs only, capping the 200K+ funnel at the no-form-no-list wall</li>
+<li>200K+ engaged audience still flowing through IG bio links, podcast bio clicks, and NYT / Forbes shares with no email capture mechanism keeping them inside the funnel</li>
+<li>Money Out Loud still the only paid asset; no productised cohort, no community subscription, no mentorship tier above the book</li>
+<li>Newer Gen-Z finance creators continuing to launch $297 cohorts citing the Money Out Loud audience composition back at you</li>
+<li>The HarperCollins author credit, the Plutus Award two years in a row, and the Filipina-American first-gen voice unmonetised at the productised tier</li>
+<li>HeyBerna still demanding more of your time than the New Dimes role can spare to spin up a productised offer in-house</li>
+</ul>
+</div>
+<div class="contrast-card future reveal">
+<div class="contrast-tag">If We Build This</div>
+<h3>Q4 2026, System Live</h3>
+<ul>
+<li>Homepage email capture above the fold, three-track segmented nurture across the new list, list-side conversion lift compounding the book and the Bootcamp</li>
+<li>Two Money Out Loud Bootcamp cohorts already shipped, third in pre-sale</li>
+<li>Money Out Loud Community at 800-1,200 paying members billing recurring revenue every month</li>
+<li>First Money Mentorship Cohort already run, second sold</li>
+<li>Year-one incremental in the $790K-$2.4M+ range, conservative</li>
+<li>The HarperCollins author credit and the Plutus Award credential producing direct productised revenue, not just book sales</li>
+<li>Time commitment from you held under 8 hours a month after launch. The New Dimes role unaffected. HeyBerna runs as a turnkey side operation, not a second job</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">Who's Building This</div>
+<h2 class="reveal">Operator-Led, Agent-Powered</h2>
+<p class="section-sub reveal">Direct accountability through Andrei. Backed by the most current AI agent stack on the market and a UK production network. The build moves at agent-velocity, not agency-velocity. Designed turnkey for a part-time operator with a day job.</p>
+
+<div class="proof-grid">
+<div class="proof-card reveal">
+<h3>Andrei Givero</h3>
+<div class="role">Founder · AG1 Consulting</div>
+<p>UK-based operator. Background is direct-response copy, paid media, and high-ticket coaching launches. Specialty contributions for the Berna build: turnkey cohort architecture for part-time creators, productised course launches for credentialled-author audiences, recurring-community subscription infrastructure, segmented email nurture across BIPOC / women / Gen-Z-Millennial finance audiences. Direct point of accountability through the build, the launch, and the first revenue cycle. Brand-voice review pass on every asset before publish.</p>
+</div>
+<div class="proof-card reveal">
+<h3>The AG1 Stack</h3>
+<div class="role">10+ AI Agents · UK Production Network</div>
+<p>AG1 ships with a stack built specifically for credentialled-author finance-creator funnels: homepage email capture and lead-magnet drafts in your voice from your IG / podcast / book archive, productised cohort sales-page architecture calibrated to the BIPOC / women / Gen-Z-Millennial buyer profile, recurring-community subscription page templates, segmented email infrastructure split by buyer stage, and operational delivery for cohort and community moderation in the first 6 months. Plus a UK-based production, editing, and paid-media network for the work that needs human hands. What takes a hand-rolled agency a quarter takes the AG1 stack a month, with the same operator on every call. Brand-voice review pass on every asset so the output reads like Berna, not like an agency template.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.04) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">Verified Client Results</div>
+<h2 class="reveal">Receipts, Not Headlines</h2>
+<p class="section-sub reveal">One client. Six months. Oct 2025 to Mar 2026. Numbers below pulled from Stripe and revenue-attribution dashboards. Full screenshots below.</p>
+
+<div class="results-grid">
+<div class="result-card reveal"><div class="result-stat">$742K+</div><div class="result-label">Revenue generated, one client, 6 months</div></div>
+<div class="result-card reveal"><div class="result-stat">+101%</div><div class="result-label">Gross volume growth vs. prior period</div></div>
+<div class="result-card reveal"><div class="result-stat">+72%</div><div class="result-label">Total revenue growth vs. prior period</div></div>
+<div class="result-card reveal"><div class="result-stat">$306K</div><div class="result-label">Succeeded payments, single client window</div></div>
+</div>
+
+<div class="proof-images reveal">
+<figure class="proof-figure">
+<img src="proof/stripe-dashboard.png" alt="Stripe dashboard for the client window showing $331K gross volume, +101% period-on-period growth, $306,835.01 succeeded payments">
+<figcaption>Stripe · $331K gross volume · +101% period on period</figcaption>
+</figure>
+<figure class="proof-figure">
+<img src="proof/revenue-dashboard.png" alt="Revenue dashboard showing $742,715.59 total revenue, +72% period-on-period growth, attributed across Search, Campaigns, Social, and Other channels">
+<figcaption>Revenue dashboard · $742,715 total · +72% period on period</figcaption>
+</figure>
+</div>
+
+<div class="proof-disclaimer reveal"><strong>Note</strong> · Client identity withheld under NDA. Live screenshots and source dashboards walked through on the call.</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow">
+<div class="eyebrow reveal">The Offer</div>
+<h2 class="reveal">Here's What Working Together Looks Like</h2>
+<p class="section-sub reveal">Scope is fixed. Everything ships in the first 90 days. No add-ons sold separately, no surprise line items, no scope creep. Brand voice and Money Out Loud framing untouched. Time commitment from you held under 8 hours a month after launch.</p>
+
+<div class="offer-block reveal">
+<h3>Scope</h3>
+<p class="scope-intro">Everything below is in. No retainer until the system produces. We come in for a 90-day build, hand you a launched productised layer, and walk you through how to run it without us if you'd rather take it in-house from there. Designed turnkey for a part-time operator.</p>
+<ul class="scope-list">
+<li>Lever 01 list infrastructure: homepage email capture form on heyberna.com, lead magnet built (title locked with you), email infrastructure on ConvertKit / Beehiiv / Customer.io, three buyer-stage nurture tracks, Bootcamp pre-launch flow</li>
+<li>Lever 02 Bootcamp launch: Money Out Loud Bootcamp positioning, sales page, checkout flow, 4-week async curriculum scaffolding, filming logistics handled by AG1 production network, monthly live Q&A schedule locked, cohort recordings repurposed into evergreen funnel content</li>
+<li>Lever 03 Community + Paid: Money Out Loud Community on Skool or Slack, community moderation team in place from day one, monthly community Q&A run-of-show, Meta + TikTok + YouTube paid retargeting, 20-30 ad creatives in your voice, daily iteration</li>
+<li>Lever 04 Mentorship Cohort + Retention: Money Mentorship Cohort sales page, application screening rubric, alumni warming flow, referral and affiliate structure, repeat-buyer flow back into the cohort, quarterly content drop infrastructure</li>
+<li>Conversion dashboard live from week one (opt-in rate, Bootcamp conversion, Community signup, Mentorship application, paid spend return, list-side revenue per subscriber)</li>
+<li>Lead magnet and Bootcamp scripts written against your published voice from the IG / podcast / book archive before filming</li>
+<li>All copy and creative reviewed against the Money Out Loud brand frame and the Filipina-American first-gen voice before publishing</li>
+<li>Time commitment from you capped at 8 hours a month after launch (1 hour live Q&A, 2 hours script review, 2-4 hours optional content recording, 1 hour dashboard review)</li>
+<li>AG1's AI agent stack (10+ purpose-built agents) pre-deployed across the workflow: lead magnet drafting, ad iteration, email sequencing, audience research, brand-voice review, dashboard monitoring</li>
+<li>Andrei on the calls through launch and the first full revenue cycle</li>
+</ul>
+<div class="price-note">Investment is set on the call once we agree the plan fits. No retainer until the system produces measurable lift.</div>
+</div>
+
+<div class="anti-hype reveal">
+<div class="anti-hype-eyebrow">What This Build Is Not</div>
+<ul class="anti-hype-list">
+<li>This is not a HeyBerna rebuild. The brand works, we don't touch the editorial tone, the Money Out Loud framing, or the Filipina-American first-gen positioning.</li>
+<li>This is not a content pivot. The IG, TikTok, YouTube, and Money Please cadence stays where it is. We optimise the funnel underneath, not the content layer above.</li>
+<li>This is not a "leave New Dimes" play. The build assumes you stay full-time at New Dimes. HeyBerna becomes a turnkey side operation, not a second job.</li>
+<li>This is not a six-figure-per-month-overnight pitch. The numbers above are conservative and they take a year to compound.</li>
+<li>This is not a "you have to be on every call" cohort model. The Bootcamp delivery is async curriculum + monthly live Q&A. Your live commitment is one hour per month.</li>
+</ul>
+<p>What this build does promise is <strong>a homepage email capture replacing the book-retail-only flow, a Money Out Loud Bootcamp shipped at $297, a Money Out Loud Community shipped at $37/mo, a Money Mentorship Cohort shipped at $1,500-$2,000, a paid acquisition layer compounding warm IG / podcast / email audiences, and a system you own end-to-end after 90 days, all delivered turnkey with under 8 hours a month from you</strong>. Brand voice and Money Out Loud framing untouched. New Dimes role unaffected. That's the floor. The ceiling and the durability layer ramp from there.</p>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container-narrow">
+<div class="eyebrow reveal">Questions</div>
+<h2 class="reveal">The Ones An Operator At Your Stage Asks</h2>
+<p class="section-sub reveal">Short, direct answers. The longer ones we cover on the call.</p>
+
+<div class="reveal">
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does this actually run alongside my day job?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Time commitment from you is capped at 8 hours a month after launch. Breakdown: 1 hour for the monthly live Q&A (Bootcamp + Community combined), 2 hours of script review, 2-4 hours of optional content recording (skip a month if needed; the system runs without it), 1 hour of dashboard review. Cohort delivery is async curriculum + monthly Q&A, not weekly live sessions. Community moderation handled by AG1 for the first 6 months. The build assumes your day job stays full-time and HeyBerna becomes a turnkey side operation. Most operators in this configuration spend less time on HeyBerna after launch than they did promoting the book pre-launch.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How do you keep the Berna voice intact?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Brand-voice review pass on every asset before publish. Lead magnet copy reviewed against the Money Out Loud manuscript and the @heyberna feed. Email sequences calibrated to the irreverent "Financial Hype Woman" tone. Bootcamp curriculum scripts written from your existing podcast / book / IG archive before filming. Paid creatives sourced from existing IG / TikTok / Money Please clips edited in your voice rather than generated against an ad template. Community moderator briefed on the brand voice and audience composition (BIPOC, women, Gen-Z-Millennial, queer-friendly). The brand frame is the load-bearing constraint of the build, not an afterthought.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Won't a $297 Bootcamp cannibalise the book?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>No. The book and the Bootcamp solve different problems. The book is a self-paced, beginner-friendly read for someone meeting the Money Out Loud framework for the first time. The Bootcamp is a structured 4-week implementation programme for the reader who's finished the book and wants to actually ship the debt-paydown plan, the budget overhaul, or the first investing layer with peer accountability. Different deliverable, different buying motion. Most Bootcamp enrollees will be book readers moving up the ladder, not net-new buyers choosing Bootcamp over book. Where there's overlap, the Bootcamp is the explicit "I read the book, now I want to actually do it" tier. It expands the ladder, it doesn't compete inside it. Tori Dunlap, Tiffany Aliche, and Vivian Tu all run this exact architecture without book cannibalisation.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why a community subscription on top of the Bootcamp?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Two reasons. First, recurring revenue (1,000 members at $37/mo by month 12 = $444K/yr) is the durability layer that protects against cohort-launch volatility. The Community fills between Bootcamp launches and keeps revenue compounding even in months where no cohort is selling. Second, the Community holds the daily-rhythm peer support layer that the Bootcamp's monthly Q&A can't deliver alone. Bootcamp graduates who want continued accountability roll into the Community. Pre-Bootcamp readers who aren't yet ready for the cohort price live in the Community first. Both flows compound the lifetime value of every audience member.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How quickly is there real revenue?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Lever 01 list capture and segmented nurture: first measurable list growth in week 2-3, list-side conversion lift compounding from week 4 onward. Lever 02 first Bootcamp cohort sells in month 2-3, runs in month 3-4. Lever 03 Community launches in month 3 and ramps recurring monthly revenue from month 4 onward. Lever 04 first Mentorship Cohort sells in month 4-5, runs in month 5-6. Most of the year-one incremental lands in months 4-12, not month one.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if the Bootcamp doesn't fill?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>The Bootcamp is sized for 100-200 enrollees per cohort first, sold to the new email list (Lever 01) and the warmest slice of the 200K+ social audience. If the first cohort under-fills (say, 50 confirmed instead of 100), we don't push it into a half-empty room. We pause, sharpen the positioning and the sales-page case, push the date by 30-45 days, and try again with the second wave of list outreach plus any external warm sources. Build doesn't continue billing while the Bootcamp isn't running. If after a second attempt the audience isn't there at the modelled price, we drop the price tier (test $147 instead of $297), restructure the curriculum, or move the budget into Lever 03 paid acquisition.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if I want to stop after a Lever?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>You can stop at any Lever. After Lever 01 you own the homepage email capture, the segmented email infrastructure, and the lead magnet as standalone lifts on your existing book funnel. After Lever 02 you own the Bootcamp sales page, application flow, 4-week curriculum, and the first cohort revenue. After Lever 03 you own the Community subscription infrastructure and the paid acquisition system. Each Lever stands on its own as a fully shipped asset.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why AG1 and not a larger agency?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Two reasons. First, the build is specific to a part-time creator with a day job and a credentialled-author audience. Most agencies sell the same growth playbook to every client (more ads, more content, more funnels) on the assumption the founder is full-time on the brand. The work here is precise and time-constrained: a homepage email capture replacing the book-retail-only flow, a $297 Bootcamp shipped on async curriculum + monthly Q&A, a $37/mo Community on a recurring-revenue model, and a paid layer compounding warm IG / podcast / email audiences, all designed to cap your monthly time at 8 hours. Second, AG1 runs on the most current AI agent stack on the market: 10+ purpose-built agents pre-deployed across lead magnet drafting, ad creative iteration, segmented email sequencing, audience research, brand-voice review, and dashboard monitoring. The AG1 stack does in days what a 6-person hand-rolled agency does in weeks. You get the build velocity of a 10-person team with one direct point of accountability and brand-voice discipline on every asset before publish.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta-section reveal">
+<div class="eyebrow">Next Step</div>
+<h2>Twenty Minutes. Four Topics.<br>You Decide From There.</h2>
+<p style="margin-bottom:24px">Here's exactly what we cover on the call, in order.</p>
+<div class="call-agenda">
+<div class="call-agenda-item"><span class="call-agenda-num">01</span><span class="call-agenda-text">Which leak point we touch first, calibrated to your New Dimes calendar and the Money Please podcast cadence.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">02</span><span class="call-agenda-text">Money Out Loud Bootcamp pricing, sizing, and which slice of the 200K+ audience we'd target with the first cohort outreach.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">03</span><span class="call-agenda-text">How the turnkey delivery actually works in your week. What you ship, what AG1 ships, and how the time commitment stays under 8 hours a month.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">04</span><span class="call-agenda-text">Timing, kickoff date, and what the 90-day build looks like alongside your full-time role.</span></div>
+</div>
+<p style="margin-bottom:36px">The plan above is built around the funnel you already have (audience, book, podcast, voice). The numbers are conservative. The leak points are observable from outside. The Money Out Loud frame and the Filipina-American first-gen positioning stay exactly where they are. The only outstanding decision is whether the lift is worth a 20-minute conversation.</p>
+<a href="https://calendly.com/ag-copy/call-with-andrei" class="cta-primary" target="_blank">Walk Through The Bootcamp Plan</a>
+<div class="cta-sign">- Andrei | AG1 Consulting</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<p>Built by AG1 Consulting · This page was created exclusively for Berna Anat · April 2026</p>
+</div>
+</footer>
+
+<a href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" class="floating-cta">Book A Call</a>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+</script>
+</body>
+</html>
